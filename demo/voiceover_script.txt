@@ -1,0 +1,17 @@
+GoalChain Demo Voiceover Script
+================================
+
+[00:00 - 00:05] INTRO
+"GoalChain is a decentralized football fan platform, built for the Tether Developers Cup."
+
+[00:05 - 00:20] P2P COMMUNITY
+"First, let's explore the P2P Community feature. Using Pears Stack's Hyperswarm, fans can connect directly to each other. No servers needed. Join a room like World Cup 2026, and start chatting with fans worldwide. Even in a stadium with no internet, you can share predictions and messages in real time."
+
+[00:20 - 00:35] AI ANALYST
+"Now, let's analyze a match using QVAC's local AI. The AI runs entirely on your device. No data leaves your machine. Watch as it generates a detailed analysis with predicted score, key players, and tactical insights. This is privacy-first AI."
+
+[00:35 - 00:50] WALLET
+"Finally, let's tip another fan using WDK. GoalChain creates a self-custodial wallet where you own your keys. Send USDT directly to other fans. No middlemen, no fees. The transaction is recorded on-chain and viewable on the explorer."
+
+[00:50 - 01:00] OUTRO
+"GoalChain brings together QVAC, Pears Stack, and WDK to create a complete football fan experience. The future of football fandom is decentralized. Try it out today."

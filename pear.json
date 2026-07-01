@@ -1,0 +1,7 @@
+{
+  "name": "GoalChain",
+  "description": "Decentralized football fan ecosystem with local AI, P2P community, and self-custodial wallet",
+  "version": "1.0.0",
+  "main": "workers/main.mjs",
+  "icon": "renderer/icon.png"
+}

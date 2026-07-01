@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <title>GoalChain - Decentralized Football Fan Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⚽</span>
+          <h1>GoalChain</h1>
+        </div>
+        <p class="subtitle">Decentralized Football Fan Platform</p>
+      </div>
+      <div class="header-actions">
+        <div class="user-settings">
+          <input type="text" id="user-nickname" placeholder="Your nickname" maxlength="20" title="Set your display name">
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <div class="status-indicator" id="connection-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Disconnected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+      <div class="loading-spinner"></div>
+      <p id="loading-message">Loading...</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="community">
+        <span class="tab-icon">🏟️</span>
+        <span class="tab-label">Community</span>
+      </button>
+      <button class="tab" data-tab="ai">
+        <span class="tab-icon">🤖</span>
+        <span class="tab-label">AI Analyst</span>
+      </button>
+      <button class="tab" data-tab="wallet">
+        <span class="tab-icon">💰</span>
+        <span class="tab-label">Wallet</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Community Tab -->
+    <section id="community" class="tab-content active">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>P2P Fan Community</h2>
+          <div class="panel-status" id="p2p-panel-status">
+            <span class="status-dot"></span>
+            <span>Not Connected</span>
+          </div>
+        </div>
+        
+        <div class="room-controls">
+          <div class="input-group">
+            <input type="text" id="room-input" placeholder="Enter room name (e.g., 'worldcup2026')" value="worldcup2026">
+            <button id="join-room" class="btn-primary">
+              <span class="btn-icon">🔗</span>
+              Join Room
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-container">
+          <div class="chat-area" id="chat-area">
+            <div class="messages" id="messages">
+              <div class="welcome-message">
+                <p>Welcome to GoalChain P2P Community!</p>
+                <p>Join a room to start chatting with other fans.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-area">
+            <input type="text" id="message-input" placeholder="Send a message or prediction..." disabled>
+            <button id="send-message" class="btn-primary" disabled>
+              <span class="btn-icon">📤</span>
+              Send
+            </button>
+          </div>
+        </div>
+
+        <div class="predictions-panel">
+          <div class="panel-header">
+            <h3>Live Predictions</h3>
+            <button id="refresh-predictions" class="btn-secondary">Refresh</button>
+          </div>
+          <div id="predictions-list" class="predictions-list">
+            <div class="empty-state">
+              <p>No predictions yet. Be the first!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Analyst Tab -->
+    <section id="ai" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>AI Match Analyst</h2>
+          <div class="panel-status" id="ai-panel-status">
+            <span class="status-dot"></span>
+            <span>Not Initialized</span>
+          </div>
+        </div>
+
+        <div class="ai-controls">
+          <button id="init-ai" class="btn-primary">
+            <span class="btn-icon">🚀</span>
+            Initialize AI
+          </button>
+          <div class="ai-progress hidden" id="ai-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="ai-progress-fill"></div>
+            </div>
+            <span class="progress-text" id="ai-progress-text">0%</span>
+          </div>
+        </div>
+
+        <div class="match-input">
+          <h3>Analyze a Match</h3>
+          <textarea id="match-info" placeholder="Enter match details (e.g., 'Brazil vs Argentina, World Cup 2026 Semi-Final')"></textarea>
+          <button id="analyze-match" class="btn-primary" disabled>
+            <span class="btn-icon">🔍</span>
+            Analyze Match
+          </button>
+        </div>
+
+        <div class="ai-output">
+          <div class="output-header">
+            <h3>AI Analysis</h3>
+            <button id="copy-analysis" class="btn-secondary" disabled>
+              <span class="btn-icon">📋</span>
+              Copy
+            </button>
+          </div>
+          <div id="ai-response" class="response-area">
+            <div class="empty-state">
+              <p>Initialize AI and enter match details to get analysis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wallet Tab -->
+    <section id="wallet" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Self-Custodial Wallet</h2>
+          <div class="panel-status" id="wallet-panel-status">
+            <span class="status-dot"></span>
+            <span>Not Initialized</span>
+          </div>
+        </div>
+
+        <div class="wallet-controls">
+          <button id="init-wallet" class="btn-primary">
+            <span class="btn-icon">🔐</span>
+            Create Wallet
+          </button>
+          <div class="network-selector">
+            <label>Network:</label>
+            <select id="network-select">
+              <option value="sepolia" selected>Sepolia Testnet</option>
+              <option value="ethereum">Ethereum Mainnet</option>
+              <option value="polygon">Polygon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="wallet-info hidden" id="wallet-info">
+          <h3>Wallet Details</h3>
+          <div class="info-grid">
+            <div class="info-card">
+              <label>Address</label>
+              <div class="address-display">
+                <span id="wallet-address">-</span>
+                <button id="copy-address" class="btn-icon" title="Copy Address">📋</button>
+              </div>
+            </div>
+            <div class="info-card">
+              <label>ETH Balance</label>
+              <span id="wallet-balance" class="balance">-</span>
+            </div>
+            <div class="info-card">
+              <label>USDT Balance</label>
+              <span id="wallet-usdt-balance" class="balance usdt">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-area">
+          <h3>Send Tip</h3>
+          <div class="tip-form">
+            <div class="input-group">
+              <label>Token</label>
+              <select id="tip-token">
+                <option value="USDT">USDT</option>
+                <option value="ETH">ETH</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Recipient Address</label>
+              <input type="text" id="tip-address" placeholder="0x...">
+            </div>
+            <div class="input-group">
+              <label>Amount</label>
+              <input type="number" id="tip-amount" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <button id="send-tip" class="btn-primary" disabled>
+              <span class="btn-icon">💸</span>
+              Send Tip
+            </button>
+          </div>
+        </div>
+
+        <div class="transactions">
+          <div class="panel-header">
+            <h3>Recent Transactions</h3>
+            <button id="refresh-transactions" class="btn-secondary">Refresh</button>
+          </div>
+          <div id="tx-list" class="tx-list">
+            <div class="empty-state">
+              <p>No transactions yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

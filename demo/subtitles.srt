@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:05,000
+GoalChain - Decentralized Football Fan Platform
+
+2
+00:00:05,000 --> 00:00:10,000
+P2P Fan Community - Powered by Pears Stack
+
+3
+00:00:10,000 --> 00:00:15,000
+Join rooms and chat with fans worldwide
+
+4
+00:00:15,000 --> 00:00:20,000
+Works offline - no internet required
+
+5
+00:00:20,000 --> 00:00:25,000
+Real-time message sync via Hyperswarm
+
+6
+00:00:25,000 --> 00:00:30,000
+AI Match Analyst - Powered by QVAC SDK
+
+7
+00:00:30,000 --> 00:00:35,000
+Local AI runs on your device
+
+8
+00:00:35,000 --> 00:00:40,000
+No data leaves your machine - 100% private
+
+9
+00:00:40,000 --> 00:00:45,000
+Get instant match predictions and analysis
+
+10
+00:00:45,000 --> 00:00:50,000
+Self-Custodial Wallet - Powered by WDK
+
+11
+00:00:50,000 --> 00:00:55,000
+Create your own wallet - you own your keys
+
+12
+00:00:55,000 --> 00:01:00,000
+Send USDT tips directly to other fans
+
+13
+00:01:00,000 --> 00:01:05,000
+No middlemen, no fees, direct transfers
+
+14
+00:01:05,000 --> 00:01:10,000
+GoalChain - The Future of Football Fandom
+
+15
+00:01:10,000 --> 00:01:15,000
+Built for Tether Developers Cup 2026
+
